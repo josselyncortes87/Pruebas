@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio de Invitación</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <style>
+        :root { --sage: #8A9A81; --sage-dark: #6B7B62; --cream: #FDFBF8; --text-dark: #3A4735; --gold: #C4A77D; }
+        
+        body { 
+            font-family: 'Cormorant Garamond', serif; 
+            background-color: var(--cream); 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0; 
+        }
+
+        /* CAJA PRINCIPAL DE LA INVITACIÓN */
+        .bloque-invitacion {
+            position: relative;
+            width: 90%;
+            max-width: 600px;
+            padding: 60px 50px;
+            text-align: center;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(138, 154, 129, 0.15);
+            border: 1px solid rgba(196,167,125,0.3);
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .texto-ceremonia p { font-size: 1.3em; line-height: 1.6; color: var(--text-dark); margin: 10px 0; }
+        .nombres-boda { font-family: 'Pinyon Script', cursive; font-size: 4em; color: var(--sage-dark); margin: 20px 0; line-height: 1.2; font-weight: normal; }
+
+        /* CONFIGURACIÓN DE LAS ENREDADERAS */
+        .enredadera { position: absolute; top: 0; width: 40px; height: 100%; opacity: 0.85; }
+        .enredadera.izq { left: 15px; }
+        .enredadera.der { right: 15px; }
+
+        /* ANIMACIÓN DEL TALLO CRECIENDO */
+        .tallo {
+            stroke-dasharray: 400;
+            stroke-dashoffset: 400;
+            animation: dibujarTallo 3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            animation-delay: 0.5s; /* Espera medio segundo antes de crecer */
+        }
+
+        /* ANIMACIÓN DE LAS HOJITAS FLORECIENDO */
+        .hojita { opacity: 0; animation: nacerHoja 1.2s ease-out forwards; }
+        .h3 { animation-delay: 1.2s; } /* Hoja de abajo */
+        .h1 { animation-delay: 2.0s; } /* Hoja del medio */
+        .h2 { animation-delay: 2.8s; } /* Hoja de arriba */
+
+        @keyframes dibujarTallo { to { stroke-dashoffset: 0; } }
+        @keyframes nacerHoja {
+            0% { opacity: 0; transform: translateY(10px) scale(0.8); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @media (max-width: 600px) {
+            .bloque-invitacion { padding: 50px 40px; }
+            .nombres-boda { font-size: 3.2em; }
+            .enredadera.izq { left: 5px; width: 30px; }
+            .enredadera.der { right: 5px; width: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bloque-invitacion">
+        <svg class="enredadera izq" viewBox="0 0 50 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="tallo" d="M25,200 Q5,130 25,100 T25,0" fill="none" stroke="var(--sage)" stroke-width="1.5"/>
+            <path class="hojita h1" d="M25,100 Q40,90 35,75 Q20,85 25,100" fill="var(--sage)"/>
+            <path class="hojita h2" d="M15,50 Q0,40 5,25 Q20,35 15,50" fill="var(--sage-dark)"/>
+            <path class="hojita h3" d="M25,150 Q40,140 35,125 Q20,135 25,150" fill="var(--sage)"/>
+        </svg>
+
+        <div class="texto-ceremonia">
+            <p style="font-style: italic; color: var(--gold); font-size: 1.1em; letter-spacing: 1px;">Con gran alegría y junto a nuestras familias</p>
+            <h2 class="nombres-boda">Jordan & Josselyn</h2>
+            <p>Tenemos el honor de invitarles a celebrar<br>nuestro matrimonio.</p>
+        </div>
+
+        <svg class="enredadera der" viewBox="0 0 50 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="tallo" d="M25,200 Q45,130 25,100 T25,0" fill="none" stroke="var(--sage)" stroke-width="1.5"/>
+            <path class="hojita h1" d="M25,100 Q10,90 15,75 Q30,85 25,100" fill="var(--sage)"/>
+            <path class="hojita h2" d="M35,50 Q50,40 45,25 Q30,35 35,50" fill="var(--sage-dark)"/>
+            <path class="hojita h3" d="M25,150 Q10,140 15,125 Q30,135 25,150" fill="var(--sage)"/>
+        </svg>
+    </div>
+
+</body>
+</html>
